@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080909">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>JJ Fashion Account Manager</title>
+<style>
+:root{--bg:#080909;--panel:#141414;--panel2:#1b1a16;--gold:#e9bd45;--gold2:#f5d978;--muted:#aaa69a;--line:#4b4024;--green:#55c7a5;--red:#e96b69;--blue:#45c8ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#211b0b 0,#080909 48%);color:#f7f2e7;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding-bottom:82px}
+header{position:sticky;top:0;z-index:5;background:rgba(8,9,9,.97);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 22px #0008}
+.brandmark{width:48px;height:48px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-size:22px;font-weight:900;box-shadow:0 0 14px #e9bd4533;flex:none}
+.brandname{font-size:20px;font-weight:850;letter-spacing:2px;color:var(--gold2);line-height:1.1}.subtitle{font-size:10px;letter-spacing:2px;color:#c9c1aa;margin-top:4px}.premium{margin-left:auto;color:var(--gold);font-size:10px;letter-spacing:1px;text-align:right}
+main{max-width:900px;margin:auto;padding:14px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px}.date{color:var(--muted);font-size:12px}.toprow h1{font-size:22px;margin:2px 0}
+select,input,textarea{background:#0f1010;color:#f7f2e7;border:1px solid #5b4a25;border-radius:10px;padding:11px;font:inherit;min-width:0;width:100%}button{font:inherit;cursor:pointer}
+.owner{max-width:145px}
+.market-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.market{background:linear-gradient(160deg,#211d13,#121313);border:1px solid var(--line);border-radius:15px;padding:10px 5px;text-align:center;min-width:0}
+.logo{height:48px;width:48px;display:grid;place-items:center;margin:0 auto 6px;font-weight:950;font-size:22px;border-radius:50%;overflow:hidden}.logo svg{width:48px;height:48px;display:block}
+.logo.flipkart{background:#ffdf00}.logo.store{background:#fff0f5}.logo.amazon{color:#f3a847;font-family:Georgia,serif;font-size:28px}.logo.flipkart{color:#48a9f5}.logo.meesho{color:#e66bb8}.logo.jio{color:#e94c58}.logo.store{color:var(--gold)}
+.market b{display:block;font-size:11px}.market strong{display:block;color:var(--gold2);font-size:15px;margin:4px 0 0}.market small{color:var(--muted);font-size:10px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 14px}
+.kpi,.panel{background:linear-gradient(145deg,#171713,#111313);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:inset 0 1px #ffffff08}
+.kpi small{color:var(--muted);letter-spacing:1px;font-size:10px}.kpi strong{display:block;color:var(--gold2);font-size:28px;margin:5px 0}.kpi em{font-style:normal;color:var(--green);font-size:11px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;background:#19170f;color:#e8d49a;border:1px solid #705b2b;border-radius:12px;padding:10px 15px;font-weight:650}.tabs button.active,.primary{background:linear-gradient(120deg,#f2d477,#d6a72e)!important;color:#17130a!important;border-color:#f5d978!important}
+.panel{margin:10px 0}.panel h3{margin:0 0 12px;color:var(--gold2);font-size:16px}
+.chartbox{height:180px;position:relative}.chartbox canvas{width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:11px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff12}.row:last-child{border:0}
+.muted{color:var(--muted)}.gold{color:var(--gold2)}.green{color:var(--green)}.red{color:var(--red)}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.btn{border:1px solid #705b2b;background:#2a2416;color:var(--gold2);border-radius:12px;padding:12px;font-weight:700}.btn:active{transform:scale(.98)}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:460px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ffffff15;font-size:12px}th{color:var(--gold2);background:#252012}td{color:#eee}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#302711;color:var(--gold2);font-size:10px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 5px}.field.full{grid-column:1/-1}
+.formactions{display:flex;gap:8px;margin-top:12px}.formactions button{flex:1}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(6,1fr);background:#11110e;border-top:1px solid #5b4a25;padding:7px 3px max(7px,env(safe-area-inset-bottom))}
+.bottom button{background:none;border:0;color:#c6b98f;font-size:10px;padding:4px 0}.bottom button span{display:block;font-size:19px;margin-bottom:1px}.bottom button.active{color:var(--gold2)}
+
+.voice-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.voice-choice button{border:1px solid #705b2b;background:#211d13;color:var(--gold2);border-radius:14px;padding:15px 10px;font-weight:800;text-align:left}
+.voice-choice button.selected{background:linear-gradient(145deg,#3a3018,#211b0d);border-color:var(--gold2);box-shadow:0 0 0 1px #e9bd4544}
+.voice-choice small{display:block;color:var(--muted);font-weight:500;margin-top:5px}
+.voice-controls{display:none;margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#101111}
+.voice-controls.show{display:block}
+.voice-toggle{width:100%;padding:13px;border-radius:12px;border:1px solid #705b2b;background:#262115;color:var(--gold2);font-weight:800;margin-top:8px}
+.voice-toggle.on{background:linear-gradient(120deg,#f2d477,#d6a72e);color:#17130a;border-color:#f5d978}
+.voice-status{display:inline-block;padding:4px 9px;border-radius:20px;background:#302711;color:var(--gold2);font-size:11px}
+.voice-status.on{background:#123126;color:#75e0b8}
+.voice-admins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.voice-admin{border:1px solid #4b4024;border-radius:12px;padding:12px;background:#171713}
+.voice-admin b{display:block;color:var(--gold2)}
+.voice-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+.page{display:none}.page.active{display:block}
+.alert{background:#2a2110;border:1px solid #705b2b;color:#e8d49a;border-radius:11px;padding:10px;font-size:12px;margin-top:10px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;padding:18px;align-items:center;justify-content:center}.modal.show{display:flex}.modalbox{background:#171713;border:1px solid var(--gold);border-radius:18px;padding:17px;width:min(520px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h3{margin:0;color:var(--gold2)}.close{background:#302711;color:var(--gold2);border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+.empty{color:var(--muted);text-align:center;padding:20px}.smallbtn{background:#2a2416;border:1px solid #705b2b;color:var(--gold2);border-radius:8px;padding:6px 9px}
+.reminder-options{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.reminder-options label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.reminder-options input{width:auto;accent-color:#e9bd45}.reminder-meta{font-size:11px;color:var(--muted);margin-top:4px}.reminder-card{padding:10px 0;border-bottom:1px solid #ffffff16}.reminder-card:last-child{border:0}
+
+#authGate{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at 50% 0,#211b0b 0,#080909 58%);display:flex;align-items:center;justify-content:center;padding:20px}
+#authGate.hidden{display:none}
+.authbox{width:min(420px,100%);background:linear-gradient(145deg,#171713,#111313);border:1px solid var(--gold);border-radius:20px;padding:22px;box-shadow:0 18px 60px #000b}
+.authbox h2{color:var(--gold2);margin:0 0 5px}.authbox p{color:var(--muted);margin:0 0 18px;font-size:12px}
+.authbox label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
+.authbox button{width:100%;margin-top:15px}
+.autherror{color:#ff8d87;font-size:12px;margin-top:10px;min-height:18px}
+#sessionBar{font-size:11px;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#sessionBar button{background:#2a2416;border:1px solid #705b2b;color:var(--gold2);border-radius:8px;padding:6px 9px}
+\n@media(min-width:650px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.market-grid{gap:12px}.market{padding:14px}.market b{font-size:13px}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+#authGate{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at 50% 0,#211b0b 0,#080909 58%);display:flex;align-items:center;justify-content:center;padding:20px}
+#authGate.hidden{display:none}.authbox{width:min(420px,100%);background:linear-gradient(145deg,#171713,#111313);border:1px solid var(--gold);border-radius:20px;padding:22px;box-shadow:0 18px 60px #000b}.authbox h2{color:var(--gold2);margin:0 0 5px}.authbox p{color:var(--muted);font-size:12px}.authbox label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}.authbox input{width:100%;background:#0f1010;color:#f7f2e7;border:1px solid #5b4a25;border-radius:10px;padding:12px}.authbox button{width:100%;margin-top:15px}.autherror{color:#ff8d87;font-size:12px;margin-top:10px;min-height:18px}
+#cloudHeader{margin-left:auto;display:none;align-items:center;gap:8px}
+@media(max-width:520px){#cloudHeader{gap:4px}.premium{display:none}header{gap:8px}.brandname{font-size:17px}}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="authGate" role="dialog" aria-modal="true" aria-label="Secure login">
+ <div class="authbox">
+  <div class="brandmark" style="margin-bottom:14px">JJ</div>
+  <h2>JJ FASHION</h2><p>ACCOUNT MANAGER · SECURE CLOUD LOGIN</p>
+  <form id="loginForm">
+   <label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Enter your registered email">
+   <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter password">
+   <button class="btn primary" type="submit" id="loginBtn">LOGIN SECURELY</button>
+  </form><div id="authError" class="autherror" role="status"></div>
+  <p class="hint">Only authorized Jafar and Javed accounts can sign in. Ask the project admin to create accounts in Supabase Authentication → Users.</p>
+ </div>
+</div>
+
+<header>
+ <div class="brandmark">JJ</div><div><div class="brandname">JJ FASHION</div><div class="subtitle">ACCOUNT MANAGER</div></div>
+ <div class="premium">✦ PREMIUM BUSINESS CONTROL</div><div id="cloudHeader" style="margin-left:auto;display:none;align-items:center;gap:8px"><span id="cloudStatus" class="voice-status">● Cloud connected</span><button class="smallbtn" id="signOutBtn" type="button">Logout</button></div>
+</header>
+<main>
+ <div class="toprow"><div><div class="date" id="today"></div><h1>Business Dashboard</h1></div><select id="owner" class="owner" aria-label="Account owner"> <option>Jafar</option><option>Javed</option>></select></div>
+ <div class="market-grid" id="marketCards"></div>
+ <div class="kpis">
+  <div class="kpi"><small>TOTAL SALES</small><strong id="totalSales">₹0</strong><em>↗ Sales recorded</em></div>
+  <div class="kpi"><small>TOTAL ORDERS</small><strong id="totalOrders">0</strong><em>All marketplaces</em></div>
+  <div class="kpi"><small>TOTAL PAYMENTS</small><strong id="totalPayments">₹0</strong><em>Received from companies</em></div>
+  <div class="kpi"><small>TOTAL STOCK</small><strong id="totalStock">0</strong><em>Available units</em></div>
+  <div class="kpi"><small>TOTAL RETURNS / RTO</small><strong id="totalReturns">0</strong><em>Return tracking</em></div>
+  <div class="kpi"><small>TOTAL SKU</small><strong id="totalSku">0</strong><em>Unique products</em></div>
+  <div class="kpi"><small>LOW STOCK ALERT</small><strong id="lowCount" class="red">0</strong><em>At or below limit</em></div>
+ </div>
+ <nav class="tabs" id="tabs">
+  <button class="active" data-page="dashboard">Dashboard</button><button data-page="stock">Stock</button><button data-page="orders">Orders</button><button data-page="returns">Returns</button><button data-page="payments">Payments</button><button data-page="voice">Voice</button><button data-page="more">More</button>
+ </nav>
+ <section class="page active" id="dashboard">
+  <div class="panel"><h3>▥ Sales Overview <select id="range" style="float:right;width:auto;padding:5px 8px;font-size:11px"><option value="7">Last 7 Days</option><option value="30">Last 30 Days</option><option value="all">All Time</option></select></h3><div class="grid2"><div><small class="muted">TOTAL SALES</small><div class="gold" style="font-size:27px;font-weight:800" id="chartTotal">₹0</div><span class="pill" id="periodLabel">All records</span></div><div class="chartbox"><canvas id="salesChart"></canvas></div></div><div class="legend"><span><i class="dot" style="background:#e9bd45"></i>Amazon</span><span><i class="dot" style="background:#45c8ef"></i>Flipkart</span><span><i class="dot" style="background:#e66ac0"></i>Meesho</span><span><i class="dot" style="background:#ef6969"></i>JioMart</span><span><i class="dot" style="background:#54c7a5"></i>My Store</span></div></div>
+  <div class="panel"><h3>◉ Marketplace Share</h3><div class="chartbox" style="height:190px"><canvas id="shareChart"></canvas></div><div class="legend" id="shareLegend"></div></div>
+  <div class="panel"><h3>▤ Orders Analytics</h3><div class="chartbox"><canvas id="ordersChart"></canvas></div></div>
+  <div class="grid2">
+   <div class="panel"><h3>₹ Payment Summary</h3><div id="paymentSummary"></div></div>
+   <div class="panel"><h3>♧ Reminders & Tasks</h3><div id="reminderSummary"></div><button class="btn" style="width:100%;margin-top:8px" onclick="openModal('reminder')">＋ Add Reminder</button></div>
+  </div>
+  <div class="panel"><h3>⚡ Quick Actions</h3><div class="actions"><button class="btn" onclick="openModal('sale')">＋ Add Sales</button><button class="btn" onclick="openModal('stock')">＋ Add Stock</button><button class="btn" onclick="openModal('payment')">＋ Add Payment</button><button class="btn" onclick="openModal('return')">＋ Add Return</button></div></div>
+  <div class="panel"><h3>⚠ Low Stock Alert (≤ <span id="limitLabel">5</span>)</h3><div class="tablewrap"><table><thead><tr><th>SKU</th><th>Product Name</th><th>Stock</th></tr></thead><tbody id="lowTable"></tbody></table></div></div>
+ </section>
+ <section class="page" id="stock"><div class="panel"><h3>▣ Stock / Inventory <button class="smallbtn" style="float:right" onclick="openModal('stock')">＋ Add SKU</button></h3><div class="tablewrap"><table><thead><tr><th>SKU</th><th>Product Name</th><th>Stock</th><th>Low Limit</th><th>Action</th></tr></thead><tbody id="stockTable"></tbody></table></div></div></section>
+ <section class="page" id="orders"><div class="panel"><h3>🛒 Order Management <button class="smallbtn" style="float:right" onclick="openModal('sale')">＋ Add Order</button></h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Marketplace</th><th>Order ID</th><th>Product</th><th>Qty</th><th>Amount</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div></section>
+ <section class="page" id="returns"><div class="panel"><h3>↻ Return / RTO <button class="smallbtn" style="float:right" onclick="openModal('return')">＋ Add Return</button></h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Marketplace</th><th>Order ID</th><th>Product</th><th>Qty</th><th>Status</th></tr></thead><tbody id="returnsTable"></tbody></table></div></div></section>
+ <section class="page" id="payments"><div class="panel"><h3>₹ Company Payment / Settlement <button class="smallbtn" style="float:right" onclick="openModal('payment')">＋ Add Payment</button></h3><div class="kpi"><small>TOTAL RECEIVED</small><strong id="paymentPageTotal">₹0</strong></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Company</th><th>Reference</th><th>Note</th><th>Amount</th></tr></thead><tbody id="paymentsTable"></tbody></table></div></div></section>
+ 
+ <section class="page" id="voice">
+  <div class="panel">
+   <h3>◉ JJ FASHION LIVE CONNECT</h3>
+   <div class="voice-admins">
+    <div class="voice-admin"><b>Jafar</b><small class="muted">Admin</small></div>
+    <div class="voice-admin"><b>Javed</b><small class="muted">Admin</small></div>
+   </div>
+   <p class="muted" style="margin:13px 0 8px">Choose a communication mode</p>
+   <div class="voice-choice">
+    <button type="button" id="chooseWalkie" onclick="selectVoiceMode('walkie')">▣ WALKIE-TALKIE<small>Push-to-talk mode</small></button>
+    <button type="button" id="chooseLive" onclick="selectVoiceMode('live')">◉ LIVE VOICE<small>Two-way live voice mode</small></button>
+   </div>
+   <div class="voice-controls" id="walkieControls">
+    <div class="row"><b class="gold">Walkie-Talkie Control</b><span class="voice-status" id="walkieStatus">OFF</span></div>
+    <button type="button" class="voice-toggle" id="walkieToggle" onclick="toggleVoiceMode('walkie')">TURN WALKIE-TALKIE ON</button>
+    <p class="voice-note">Turn this mode ON or OFF independently. Push-to-talk audio will be connected after voice backend setup.</p>
+   </div>
+   <div class="voice-controls" id="liveControls">
+    <div class="row"><b class="gold">Live Voice Control</b><span class="voice-status" id="liveStatus">OFF</span></div>
+    <button type="button" class="voice-toggle" id="liveToggle" onclick="toggleVoiceMode('live')">TURN LIVE ON</button>
+    <p class="voice-note">Turn Live Voice ON or OFF independently. Two-way live audio will be connected after voice backend setup.</p>
+   </div>
+   <div class="alert">These controls currently switch the mode status in this browser only. They do not yet transmit or receive voice. Real communication between Jafar and Javed requires secure sign-in, an online backend and microphone permission.</div>
+  </div>
+ </section>
+
+ <section class="page" id="more">
+  <div class="panel"><h3>✦ Tools & Settings</h3><div class="actions"><button class="btn" onclick="openModal('reminder')">＋ Reminder / Task</button><button class="btn" onclick="exportData()">⇩ Export Backup</button><button class="btn" onclick="document.getElementById('importFile').click()">⇧ Import Backup</button><button class="btn" onclick="openModal('settings')">⚙ Settings</button></div><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"><div class="alert">Marketplace figures are entered manually. Automatic Amazon / Flipkart / Meesho / JioMart account connection is not enabled in this standalone version.</div></div>
+  <div class="panel"><h3>♧ All Reminders</h3><div id="allReminders"></div></div>
+  <div class="panel"><h3>◷ Activity Log</h3><div id="activityLog"></div></div>
+ </section>
+</main>
+<nav class="bottom">
+ <button class="active" data-page="dashboard"><span>⌂</span>Dashboard</button><button data-page="stock"><span>◇</span>Stock</button><button data-page="orders"><span>🛒</span>Orders</button><button data-page="payments"><span>₹</span>Payment</button><button data-page="voice"><span>◉</span>Voice</button><button data-page="more"><span>▦</span>More</button>
+</nav>
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle">Add Record</h3><button class="close" onclick="closeModal()">✕</button></div><form id="recordForm"></form></div></div>
+<script>
+(()=>{
+'use strict';
+const KEY='JJ_FASHION_ACCOUNT_V1';
+const MARKETS=['Amazon','Flipkart','Meesho','JioMart','My Store'];
+const COLORS=['#e9bd45','#45c8ef','#e66ac0','#ef6969','#54c7a5'];
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const SUPABASE_URL='https://ivmvbqftrzrelwmsmxvk.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_-ufYpZO9B4GlBWKtf0mT2A_dtbNLY3B';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let cloudReady=false;
+let db=load();
+let cloudSaving=false, cloudTimer=null, cloudChannel=null, applyingRemote=false;
+const TABLE='jj_fashion_app_data';
+function blank(){return {sales:[],stock:[],payments:[],returns:[],reminders:[],activity:[],settings:{lowLimit:5}}}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(!x||typeof x!=='object')return blank();return {...blank(),...x,settings:{lowLimit:5,...(x.settings||{})},sales:Array.isArray(x.sales)?x.sales:[],stock:Array.isArray(x.stock)?x.stock:[],payments:Array.isArray(x.payments)?x.payments:[],returns:Array.isArray(x.returns)?x.returns:[],reminders:Array.isArray(x.reminders)?x.reminders:[],activity:Array.isArray(x.activity)?x.activity:[]}}catch(e){return blank()}}
+function setCloudStatus(text,ok=false){const el=$('cloudStatus');if(el){el.textContent=(ok?'● ':'● ')+text;el.classList.toggle('on',ok)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();if(cloudReady&&!applyingRemote){clearTimeout(cloudTimer);cloudTimer=setTimeout(pushCloud,650)}}
+async function pushCloud(){if(!cloudReady||cloudSaving)return;cloudSaving=true;setCloudStatus('Saving…');try{const {error}=await supabaseClient.from(TABLE).upsert({id:1,data:db,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;setCloudStatus('Cloud synced',true)}catch(e){setCloudStatus('Sync error');console.error(e);alert('Cloud save failed: '+e.message)}finally{cloudSaving=false}}
+async function loadCloud(){const {data,error}=await supabaseClient.from(TABLE).select('data').eq('id',1).maybeSingle();if(error)throw error;if(data&&data.data){db=normalizeDb(data.data)}else{const {error:ins}=await supabaseClient.from(TABLE).insert({id:1,data:db});if(ins)throw ins}localStorage.setItem(KEY,JSON.stringify(db));render()}
+function normalizeDb(x){const b=blank();return {...b,...(x||{}),settings:{...b.settings,...(x?.settings||{})},sales:Array.isArray(x?.sales)?x.sales:[],stock:Array.isArray(x?.stock)?x.stock:[],payments:Array.isArray(x?.payments)?x.payments:[],returns:Array.isArray(x?.returns)?x.returns:[],reminders:Array.isArray(x?.reminders)?x.reminders:[],activity:Array.isArray(x?.activity)?x.activity:[]}}
+function subscribeCloud(){if(cloudChannel)supabaseClient.removeChannel(cloudChannel);cloudChannel=supabaseClient.channel('jj-fashion-shared-workspace').on('postgres_changes',{event:'UPDATE',schema:'public',table:TABLE,filter:'id=eq.1'},payload=>{if(payload.new?.data&&!cloudSaving){applyingRemote=true;db=normalizeDb(payload.new.data);localStorage.setItem(KEY,JSON.stringify(db));render();applyingRemote=false;setCloudStatus('Live synced',true)}}).subscribe(status=>{if(status==='SUBSCRIBED')setCloudStatus('Live connected',true);else if(status==='CHANNEL_ERROR')setCloudStatus('Realtime reconnecting')})}
+function showLogin(message=''){cloudReady=false;$('authGate').classList.remove('hidden');$('cloudHeader').style.display='none';if(message)$('authError').textContent=message}
+async function startSession(session){if(!session){if(cloudChannel){await supabaseClient.removeChannel(cloudChannel);cloudChannel=null}showLogin();return} $('authGate').classList.add('hidden');$('cloudHeader').style.display='flex';setCloudStatus('Loading…');try{await loadCloud();cloudReady=true;subscribeCloud();setCloudStatus('Live connected',true)}catch(e){cloudReady=false;showLogin('Database setup error: '+e.message)}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;$('authError').textContent='Signing in…';try{const {data,error}=await supabaseClient.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;await startSession(data.session)}catch(err){$('authError').textContent='Login failed: '+err.message}finally{btn.disabled=false}});
+$('signOutBtn').addEventListener('click',async()=>{cloudReady=false;await supabaseClient.auth.signOut();showLogin()});
+supabaseClient.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>startSession(session),0)});
+supabaseClient.auth.getSession().then(({data,error})=>{if(error)showLogin(error.message);else startSession(data.session)});
+function log(msg){db.activity.unshift({id:uid(),date:today(),text:msg});db.activity=db.activity.slice(0,100)}
+function total(arr,key){return arr.reduce((s,x)=>s+(Number(x[key])||0),0)}
+function marketSales(m){return total(db.sales.filter(x=>x.market===m),'amount')}
+function marketOrders(m){return total(db.sales.filter(x=>x.market===m),'qty')}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function emptyRow(cols,msg='No records yet'){return `<tr><td colspan="${cols}" class="empty">${msg}</td></tr>`}
+function marketOptions(){return MARKETS.map(m=>`<option>${m}</option>`).join('')}
+function render(){
+ const salesTotal=total(db.sales,'amount'),orders=total(db.sales,'qty'),stock=total(db.stock,'qty'),returns=total(db.returns,'qty'),sku=db.stock.length,pay=total(db.payments,'amount'),low=db.stock.filter(x=>Number(x.qty)<=Number(x.limit??db.settings.lowLimit));
+ $('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'short',year:'numeric'});
+ $('totalSales').textContent=money(salesTotal);$('totalOrders').textContent=orders;$('totalPayments').textContent=money(pay);$('totalStock').textContent=stock;$('totalReturns').textContent=returns;$('totalSku').textContent=sku;$('lowCount').textContent=low.length;$('limitLabel').textContent=db.settings.lowLimit;
+ $('marketCards').innerHTML=MARKETS.map((m,i)=>`<div class="market"><div class="logo ${['amazon','flipkart','meesho','jio','store'][i]}">${[
+ '<svg viewBox="0 0 40 40" aria-label="Amazon"><text x="5" y="26" font-size="27" font-family="Georgia" font-weight="bold" fill="#f3a847">a</text><path d="M8 30 Q20 39 33 29" fill="none" stroke="#f3a847" stroke-width="2.5" stroke-linecap="round"/></svg>',
+ '<svg viewBox="0 0 48 48" role="img" aria-label="Flipkart app logo"><circle cx="24" cy="24" r="24" fill="#ffdf00"/><path d="M15 11h8v8h12v7H23v12h-8V26H8v-7h7z" fill="#2874f0"/><path d="M8 15h8M6 20h9M8 25h7" stroke="#2874f0" stroke-width="2.4" stroke-linecap="round"/><path d="M25 11h11" stroke="#2874f0" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ '<svg viewBox="0 0 40 40" aria-label="Meesho"><rect x="3" y="3" width="34" height="34" rx="9" fill="#e66bb8"/><text x="20" y="27" text-anchor="middle" font-size="24" font-weight="900" fill="white">m</text></svg>',
+ '<svg viewBox="0 0 40 40" aria-label="JioMart"><circle cx="20" cy="20" r="18" fill="#e94c58"/><text x="20" y="25" text-anchor="middle" font-size="14" font-weight="900" fill="white">Jio</text></svg>',
+ '<svg viewBox="0 0 48 48" role="img" aria-label="My Store app logo"><circle cx="24" cy="24" r="24" fill="#fff0f5"/><path d="M15 17h18l2 17H13z" fill="#273b68"/><path d="M19 18v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#273b68" stroke-width="2.8" stroke-linecap="round"/><path d="M19 23h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><text x="24" y="42" text-anchor="middle" font-size="5.5" font-weight="800" fill="#273b68">MyStore</text></svg>'
+ ][i]}</div><b>${m}</b><strong>${money(marketSales(m))}</strong><small>Orders: ${marketOrders(m)}</small></div>`).join('');
+ $('stockTable').innerHTML=db.stock.length?db.stock.map(x=>`<tr><td>${escapeHtml(x.sku)}</td><td>${escapeHtml(x.name)}</td><td class="${Number(x.qty)<=Number(x.limit??db.settings.lowLimit)?'red':'green'}">${x.qty}</td><td>${x.limit??db.settings.lowLimit}</td><td><button class="smallbtn" onclick="editStock('${x.id}')">Edit</button> <button class="smallbtn" onclick="deleteRecord('stock','${x.id}')">×</button></td></tr>`).join(''):emptyRow(5);
+ $('lowTable').innerHTML=low.length?low.map(x=>`<tr><td>${escapeHtml(x.sku)}</td><td>${escapeHtml(x.name)}</td><td class="red"><b>${x.qty}</b></td></tr>`).join(''):emptyRow(3,'No low-stock products');
+ $('ordersTable').innerHTML=db.sales.length?db.sales.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${escapeHtml(x.market)}</td><td>${escapeHtml(x.orderId||'-')}</td><td>${escapeHtml(x.product)}</td><td>${x.qty}</td><td>${money(x.amount)}</td></tr>`).join(''):emptyRow(6);
+ $('returnsTable').innerHTML=db.returns.length?db.returns.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${escapeHtml(x.market)}</td><td>${escapeHtml(x.orderId||'-')}</td><td>${escapeHtml(x.product)}</td><td>${x.qty}</td><td><span class="pill">${escapeHtml(x.status)}</span></td></tr>`).join(''):emptyRow(6);
+ $('paymentsTable').innerHTML=db.payments.length?db.payments.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${escapeHtml(x.company)}</td><td>${escapeHtml(x.ref||'-')}</td><td>${escapeHtml(x.note||'-')}</td><td>${money(x.amount)}</td></tr>`).join(''):emptyRow(5);
+ $('paymentPageTotal').textContent=money(pay);
+ $('paymentSummary').innerHTML=MARKETS.map(m=>`<div class="row"><span>${m}</span><b>${money(total(db.payments.filter(x=>x.company===m),'amount'))}</b></div>`).join('')+`<div class="row gold"><b>Total Received</b><b>${money(pay)}</b></div>`;
+ const reminderHTML=x=>`<div class="reminder-card"><div class="row"><b class="${x.done?'muted':'gold'}">${x.done?'✓ ':''}${escapeHtml(x.text)}</b><span><button class="smallbtn" onclick="toggleReminder('${x.id}')">${x.done?'Undo':'Done'}</button> <button class="smallbtn" onclick="deleteReminder('${x.id}')">×</button></span></div><div class="reminder-meta">${escapeHtml(x.date||'')} · ${escapeHtml(x.time||'No time')} · ${x.repeat==='daily'?'Every day':'Once'} · ${x.voice?'Lady voice ON':'Voice OFF'}</div></div>`;
+ $('reminderSummary').innerHTML=db.reminders.filter(x=>!x.done).slice(0,4).map(reminderHTML).join('')||'<div class="empty">No pending reminders</div>';
+ $('allReminders').innerHTML=db.reminders.length?db.reminders.slice().reverse().map(reminderHTML).join(''):'<div class="empty">No reminders</div>';
+ $('activityLog').innerHTML=db.activity.length?db.activity.slice(0,20).map(x=>`<div class="row"><span>${escapeHtml(x.text)}</span><small class="muted">${x.date}</small></div>`).join(''):'<div class="empty">No activity yet</div>';
+ drawCharts();
+}
+function drawCharts(){
+ const range=$('range').value,cut=new Date();cut.setDate(cut.getDate()-(range==='all'?3650:Number(range)-1));
+ const filtered=db.sales.filter(x=>range==='all'||new Date(x.date+'T00:00:00')>=cut);
+ $('chartTotal').textContent=money(total(filtered,'amount'));$('periodLabel').textContent=range==='all'?'All records':`Last ${range} days`;
+ const days=[];let n=range==='7'?7:range==='30'?30:14;for(let i=n-1;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10))}
+ drawLine($('salesChart'),days,MARKETS.map((m,i)=>({color:COLORS[i],values:days.map(d=>total(filtered.filter(x=>x.market===m&&x.date===d),'amount'))})));
+ drawDonut($('shareChart'),MARKETS.map((m,i)=>({label:m,value:marketSales(m),color:COLORS[i]})));
+ $('shareLegend').innerHTML=MARKETS.map((m,i)=>`<span><i class="dot" style="background:${COLORS[i]}"></i>${m} ${money(marketSales(m))}</span>`).join('');
+ drawBars($('ordersChart'),MARKETS.map((m,i)=>({label:m,value:marketOrders(m),color:COLORS[i]})));
+}
+function canvasSetup(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);let ctx=c.getContext('2d');ctx.scale(d,d);return {ctx,w:r.width,h:r.height}}
+function drawLine(c,labels,series){let {ctx,w,h}=canvasSetup(c);ctx.clearRect(0,0,w,h);let max=Math.max(1,...series.flatMap(s=>s.values));ctx.strokeStyle='#ffffff18';ctx.fillStyle='#aaa';ctx.font='10px system-ui';for(let j=0;j<4;j++){let y=12+(h-30)*j/3;ctx.beginPath();ctx.moveTo(8,y);ctx.lineTo(w-8,y);ctx.stroke()}series.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=2;ctx.beginPath();s.values.forEach((v,i)=>{let x=10+(w-20)*(i/Math.max(1,labels.length-1)),y=h-18-(h-38)*v/max;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();s.values.forEach((v,i)=>{if(v){let x=10+(w-20)*(i/Math.max(1,labels.length-1)),y=h-18-(h-38)*v/max;ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill()}})});ctx.fillStyle='#aaa';ctx.fillText(labels[0]?.slice(5)||'',8,h-2);ctx.fillText(labels[labels.length-1]?.slice(5)||'',w-28,h-2)}
+function drawDonut(c,items){let {ctx,w,h}=canvasSetup(c);let sum=items.reduce((a,x)=>a+x.value,0),cx=w/2,cy=h/2,r=Math.min(w,h)*.37,inner=r*.62,start=-Math.PI/2;if(!sum){ctx.strokeStyle='#4a463b';ctx.lineWidth=r-inner;ctx.beginPath();ctx.arc(cx,cy,(r+inner)/2,0,Math.PI*2);ctx.stroke()}else items.forEach(x=>{let a=x.value/sum*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,(r+inner)/2,start,start+a);ctx.strokeStyle=x.color;ctx.lineWidth=r-inner;ctx.stroke();start+=a});ctx.fillStyle='#f5d978';ctx.textAlign='center';ctx.font='bold 16px system-ui';ctx.fillText(money(sum),cx,cy+5);ctx.textAlign='left'}
+function drawBars(c,items){let {ctx,w,h}=canvasSetup(c);let max=Math.max(1,...items.map(x=>x.value)),gap=14,bw=(w-gap*(items.length+1))/items.length;items.forEach((x,i)=>{let bh=(h-35)*x.value/max,xx=gap+i*(bw+gap);ctx.fillStyle=x.color;ctx.fillRect(xx,h-24-bh,bw,bh);ctx.fillStyle='#aaa';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText(x.label.slice(0,5),xx+bw/2,h-7);ctx.fillText(String(x.value),xx+bw/2,Math.max(10,h-28-bh))});ctx.textAlign='left'}
+function switchPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='dashboard')drawCharts()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+$('range').addEventListener('change',drawCharts);
+window.addEventListener('resize',()=>drawCharts());
+window.openModal=function(type,id){
+ const titles={sale:'Add Sales / Order',stock:'Add Stock / Product',payment:'Add Company Payment',return:'Add Return / RTO',reminder:'Add Reminder / Task',settings:'Dashboard Settings'};
+ $('modalTitle').textContent=titles[type]||'Add Record';let old=type==='stock'&&id?db.stock.find(x=>x.id===id):null;
+ let f='';
+ if(type==='sale')f=`<div class="formgrid"><div class="field"><label>Date</label><input name="date" type="date" value="${today()}" required></div><div class="field"><label>Marketplace</label><select name="market">${marketOptions()}</select></div><div class="field"><label>Order ID</label><input name="orderId" placeholder="Order number"></div><div class="field"><label>Product Name</label><input name="product" required placeholder="Product name"></div><div class="field"><label>SKU (optional)</label><input name="sku"></div><div class="field"><label>Quantity</label><input name="qty" type="number" min="1" value="1" required></div><div class="field full"><label>Sale Amount (₹)</label><input name="amount" type="number" min="0" step=".01" required></div></div><div class="formactions"><button class="btn primary">SAVE ORDER</button></div>`;
+ if(type==='stock')f=`<div class="formgrid"><div class="field"><label>SKU</label><input name="sku" required value="${escapeHtml(old?.sku||'')}"></div><div class="field"><label>Product Name</label><input name="name" required value="${escapeHtml(old?.name||'')}"></div><div class="field"><label>Quantity / Stock</label><input name="qty" type="number" min="0" required value="${old?.qty??''}"></div><div class="field"><label>Low Stock Limit</label><input name="limit" type="number" min="0" value="${old?.limit??db.settings.lowLimit}"></div></div><div class="formactions"><button class="btn primary">SAVE PRODUCT</button></div>`;
+ if(type==='payment')f=`<div class="formgrid"><div class="field"><label>Date</label><input name="date" type="date" value="${today()}" required></div><div class="field"><label>Company / Marketplace</label><select name="company">${marketOptions()}</select></div><div class="field"><label>Reference / Settlement ID</label><input name="ref" placeholder="Payment reference"></div><div class="field"><label>Amount Received (₹)</label><input name="amount" type="number" min="0" step=".01" required></div><div class="field full"><label>Note</label><input name="note" placeholder="Settlement / payment details"></div></div><div class="formactions"><button class="btn primary">SAVE PAYMENT</button></div>`;
+ if(type==='return')f=`<div class="formgrid"><div class="field"><label>Date</label><input name="date" type="date" value="${today()}" required></div><div class="field"><label>Marketplace</label><select name="market">${marketOptions()}</select></div><div class="field"><label>Order ID</label><input name="orderId"></div><div class="field"><label>Product</label><input name="product" required></div><div class="field"><label>Quantity</label><input name="qty" type="number" min="1" value="1"></div><div class="field"><label>Status</label><select name="status"><option>Return</option><option>RTO</option><option>Received</option><option>Refunded</option></select></div></div><div class="formactions"><button class="btn primary">SAVE RETURN</button></div>`;
+ if(type==='reminder')f=`<div class="formgrid"><div class="field full"><label>Reminder / Task</label><input name="text" required value="RTD mark करने का समय हो गया है" placeholder="e.g. RTD mark करना है"></div><div class="field"><label>Start Date</label><input name="date" type="date" value="${today()}" required></div><div class="field"><label>Reminder Time</label><input name="time" type="time" required></div><div class="field full"><label>Repeat</label><select name="repeat"><option value="once">Only once</option><option value="daily">Every day (daily)</option></select></div></div><div class="reminder-options"><label><input type="checkbox" name="voice" value="yes" checked> Lady voice announcement</label><label><input type="checkbox" name="sound" value="yes" checked> Alarm sound</label><label><input type="checkbox" name="notify" value="yes" checked> Browser notification</label></div><p class="voice-note">Voice message: “सर, RTD मार्क करने का टाइम हो गया है।” Daily चुनने पर रोज़ इसी समय रिमाइंडर बजेगा।</p><div class="formactions"><button class="btn primary">SAVE REMINDER</button></div>`;
+ if(type==='settings')f=`<div class="field"><label>Low Stock Alert Limit</label><input name="lowLimit" type="number" min="0" value="${db.settings.lowLimit}"></div><div class="formactions"><button class="btn primary">SAVE SETTINGS</button></div>`;
+ $('recordForm').innerHTML=f;$('recordForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target).entries());
+ if(type==='sale'){d.id=uid();d.qty=+d.qty;d.amount=+d.amount;db.sales.push(d);log(`Sales added: ${d.market} ${money(d.amount)} (${d.qty} units)`)}
+ if(type==='stock'){d.id=old?.id||uid();d.qty=+d.qty;d.limit=+d.limit;if(old){db.stock=db.stock.map(x=>x.id===old.id?d:x)}else db.stock.push(d);log(`Stock saved: ${d.sku} — ${d.qty} units`)}
+ if(type==='payment'){d.id=uid();d.amount=+d.amount;db.payments.push(d);log(`Payment received from ${d.company}: ${money(d.amount)}`)}
+ if(type==='return'){d.id=uid();d.qty=+d.qty;db.returns.push(d);log(`Return/RTO recorded: ${d.market} — ${d.product}`)}
+ if(type==='reminder'){d.id=uid();d.done=false;d.voice=d.voice==='yes';d.sound=d.sound==='yes';d.notify=d.notify==='yes';d.repeat=d.repeat||'once';d.lastFired='';db.reminders.push(d);log(`Reminder added: ${d.text} at ${d.time||'not set'} (${d.repeat})`);if(d.notify&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission()}
+ if(type==='settings'){db.settings.lowLimit=+d.lowLimit;log(`Low stock limit changed to ${d.lowLimit}`)}
+ closeModal();save();
+ };$('modal').classList.add('show')
+};
+window.closeModal=()=> $('modal').classList.remove('show');
+window.editStock=id=>openModal('stock',id);
+window.deleteRecord=(type,id)=>{if(!confirm('Delete this record?'))return;db[type]=db[type].filter(x=>x.id!==id);log('A record was deleted');save()};
+window.toggleReminder=id=>{let x=db.reminders.find(x=>x.id===id);if(x){x.done=!x.done;save()}};
+window.deleteReminder=id=>{if(!confirm('Delete this reminder?'))return;db.reminders=db.reminders.filter(x=>x.id!==id);log('Reminder deleted');save()};
+function speakReminder(message){if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='hi-IN';u.rate=.88;u.pitch=1.08;const voices=speechSynthesis.getVoices();const hindi=voices.filter(v=>/^hi(-|_)?in$/i.test(v.lang)||/hindi/i.test(v.name));const female=hindi.find(v=>/female|woman|heera|lekha|priya|neerja|kalpana/i.test(v.name))||hindi[0]||voices.find(v=>/female|woman/i.test(v.name));if(female)u.voice=female;speechSynthesis.speak(u)}catch(e){console.warn('Voice reminder unavailable',e)}}
+function playReminderTone(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();[880,660,880].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,c.currentTime+i*.28);g.gain.exponentialRampToValueAtTime(.16,c.currentTime+i*.28+.03);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.28+.22);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.28);o.stop(c.currentTime+i*.28+.24)});setTimeout(()=>c.close(),1400)}catch(e){}}
+function checkReminders(){if(!db?.reminders?.length)return;const now=new Date(),date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'),time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');let changed=false;db.reminders.forEach(r=>{if(r.done||!r.time||r.time!==time||date<(r.date||date))return;if(r.repeat!=='daily'&&r.lastFired)return;if(r.lastFired===date)return;r.lastFired=date;changed=true;const msg=r.text||'सर, RTD मार्क करने का टाइम हो गया है।';if(r.sound)playReminderTone();if(r.notify&&'Notification'in window&&Notification.permission==='granted'){try{new Notification('JJ FASHION Reminder',{body:msg,tag:'jj-reminder-'+r.id})}catch(e){}}if(r.voice)speakReminder(msg==='RTD mark करने का समय हो गया है'?'सर, RTD मार्क करने का टाइम हो गया है।':msg);else if(!r.sound&&!r.notify)alert(msg)});if(changed)save()}
+setInterval(checkReminders,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});
+window.exportData=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='JJ-Fashion-Backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+window.importData=e=>{let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!confirm('Import backup? This will replace current app records.'))return;db={...blank(),...x,settings:{lowLimit:5,...x.settings}};log('Backup imported');save();alert('Backup imported successfully')}catch(err){alert('Invalid backup file')}};r.readAsText(file);e.target.value=''};
+$('owner').addEventListener('change',()=>{});
+
+window.selectVoiceMode=function(mode){
+ document.getElementById('walkieControls').classList.toggle('show',mode==='walkie');
+ document.getElementById('liveControls').classList.toggle('show',mode==='live');
+ document.getElementById('chooseWalkie').classList.toggle('selected',mode==='walkie');
+ document.getElementById('chooseLive').classList.toggle('selected',mode==='live');
+};
+const voiceState={walkie:false,live:false};
+window.toggleVoiceMode=function(mode){
+ voiceState[mode]=!voiceState[mode];
+ const isOn=voiceState[mode];
+ const status=document.getElementById(mode+'Status');
+ const button=document.getElementById(mode+'Toggle');
+ status.textContent=isOn?'ON':'OFF';
+ status.classList.toggle('on',isOn);
+ button.classList.toggle('on',isOn);
+ button.textContent=mode==='walkie'
+  ?(isOn?'TURN WALKIE-TALKIE OFF':'TURN WALKIE-TALKIE ON')
+  :(isOn?'TURN LIVE OFF':'TURN LIVE ON');
+};
+
+
+render();
+})();
+</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA service worker:",err)));}</script>
+</body>
+</html>
